@@ -1,0 +1,37 @@
+#1
+word = input("Enter a word: ")
+char_dict = {}
+for index, char in enumerate(word):
+    if char in char_dict:
+        char_dict[char].append(index)
+    else:
+        char_dict[char] = [index]
+
+print(char_dict)
+
+#2
+items_purchase = {"Water": "$1", "Bread": "$3", "TV": "$1,000", "Fertilizer": "$20"}
+wallet = "$300"
+
+cleaned_items = {}
+for item, price in items_purchase.items():
+
+    cleaned_price = int(price.replace("$", "").replace(",", ""))
+    cleaned_items[item] = cleaned_price
+
+wallet_amount = int(wallet.replace("$", "").replace(",", ""))
+
+
+affordable = []
+for item, price in cleaned_items.items():
+    if price <= wallet_amount:
+        affordable.append(item)
+
+
+affordable = sorted(affordable)
+
+
+if not affordable:
+    print("Nothing")
+else:
+    print(affordable)
