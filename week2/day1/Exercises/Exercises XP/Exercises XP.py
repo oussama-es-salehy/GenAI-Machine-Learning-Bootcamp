@@ -68,4 +68,52 @@ stairway = Song(["There's a lady who's sure",
                   "all that glitters is gold", 
                   "and she's buying a stairway to heaven"])
 stairway.sing_me_a_song()
+
+
+
+#ex4
+
+class Zoo:
+    def __init__(self, zoo_name):
+        self.zoo_name=zoo_name
+        self.animals=[]
+
+    def add_animal(self, new_animal):
+        if new_animal not in self.animals:
+            self.animals.append(new_animal)
+
+    def get_animals(self):
+        print(self.animals)
+
+    def sell_animal(self, animal_sold):
+        if animal_sold not in self.animals:
+            self.animals.remove(animal_sold)
+
+    def sort_animals(self):
+        self.animals.sort()
+        grouped = {}
+        for animal in self.animals:
+            first_letter = animal[0].upper()
+            if first_letter not in grouped:
+                grouped[first_letter] = []
+            grouped[first_letter].append(animal)
+        self.grouped_animals = grouped
+        return grouped
+
+    def get_groups(self):
+        for key, value in self.grouped_animals.items():
+            print(f"{key}: {value}")
+
+# Step 2: Create a Zoo instance
+brooklyn_safari = Zoo("Brooklyn Safari")
+
+# Step 3: Use the Zoo methods
+brooklyn_safari.add_animal("Giraffe")
+brooklyn_safari.add_animal("Bear")
+brooklyn_safari.add_animal("Baboon")
+brooklyn_safari.get_animals()
+brooklyn_safari.sell_animal("Bear")
+brooklyn_safari.get_animals()
+brooklyn_safari.sort_animals()
+brooklyn_safari.get_groups()
             
