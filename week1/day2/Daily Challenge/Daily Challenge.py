@@ -11,8 +11,7 @@ Output:
 x=int(input("A number:"))
 y=int(input("A length:"))
 array=[]
-i=1
-for i in range(y+1):
+for i in range(1,y+1):
     array.append(i*x)
 print (array)
 
@@ -23,9 +22,12 @@ Input:
 users word: "wiiiinnnnd"
 Output:wind"""
 
-users_word=input("users_word:")
-new_char=""
-for character in users_word:
-    if character not in new_char:
-        new_char+=character
+users_word = input("users_word:")
+new_char = ""
+prev = None
+for ch in users_word:
+    if ch != prev:
+        new_char += ch
+    prev = ch
+print(new_char)
 print("the neew character :",new_char)
