@@ -1,1 +1,1 @@
-hello world
+Hello! This is an example text, with punctuation & special_characters #2025. Hello!
